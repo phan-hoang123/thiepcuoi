@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation - Kim Seonggil & Hồng Anh</title>
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <title>Wedding Invitation - Eun Yong & Da Hye</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
     <style>
         :root {
-            --bg-color: #fcfbf9;
+            --color-beige: #f7f5f0;
+            --color-white: #ffffff;
+            --color-silver: #F5F5F5;
             --text-color: #555;
             --primary-font: 'Gowun Dodum', sans-serif;
             --serif-font: 'Playfair Display', serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
 
         body {
             font-family: var(--primary-font);
@@ -28,134 +34,643 @@
         .mobile-container {
             max-width: 480px;
             margin: 0 auto;
-            background-color: var(--bg-color);
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            background-color: transparent;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
             min-height: 100vh;
             padding-bottom: 80px; 
             position: relative;
         }
 
-        /* --- STICKY BOTTOM NAV --- */
-        .bottom-nav {
-            position: fixed; bottom: 0; width: 100%; max-width: 480px; 
-            background-color: #4a4a4a; display: flex; justify-content: space-around; 
-            align-items: center; padding: 15px 0; z-index: 999; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-        }
-        .nav-item { color: #fff; background: none; border: none; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; font-family: inherit; }
-        .nav-item i { font-size: 1.1rem; }
-        .nav-divider { width: 1px; height: 18px; background-color: #777; }
-
-        /* --- NÚT NHẠC --- */
-        .music-btn {
-            position: fixed; bottom: 90px; right: 20px;
-            width: 50px; height: 50px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid #ddd; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            z-index: 1000; cursor: pointer;
-            animation: spin 4s linear infinite; animation-play-state: paused; 
-        }
-        .music-btn.playing { animation-play-state: running; border-color: #bfa67a; }
-        .music-icon { font-size: 24px; color: #555; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        /* --- ANIMATION --- */
-        .fade-in-section { opacity: 0; transform: translateY(30px); transition: opacity 1s ease-out, transform 1s ease-out; will-change: opacity, visibility; }
-        .fade-in-section.is-visible { opacity: 1; transform: none; }
-
-        /* --- HERO --- */
-        .hero { text-align: center; padding: 40px 20px; }
-        .names-header { font-size: 1.2rem; margin-bottom: 30px; letter-spacing: 2px; color: #333; }
-        .photo-arch { width: 100%; height: 500px; background-image: url('AnhCuoi1.jpg'); background-size: cover; background-position: center; border-top-left-radius: 200px; border-top-right-radius: 200px; margin-bottom: 20px; position: relative; }
-        .wedding-title { font-family: var(--serif-font); font-size: 3rem; color: #bfa67a; margin-top: -40px; position: relative; z-index: 10; font-style: italic; }
-        .date-info { margin-top: 20px; color: #666; }
-
-        /* --- INVITATION --- */
-        .invitation-section { padding: 50px 30px; text-align: center; }
-        .section-title { font-family: var(--serif-font); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 3px; color: #bfa67a; margin-bottom: 30px; }
-        .poem { font-size: 0.95rem; color: #444; margin-bottom: 40px; }
+        /* --- QUY ĐỊNH MÀU NỀN TỪNG PHẦN (PAGE) --- */
         
-        .contact-container { margin-top: 40px; border-top: 1px solid #eee; padding-top: 30px; }
-        .contact-header { font-size: 1rem; color: #bfa67a; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
-        .parent-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #eee; }
-        .icon-btn { color: #888; margin-left: 10px; font-size: 1.2rem; text-decoration: none; }
-
-        /* --- GALLERY --- */
-        .gallery-section { padding: 40px 20px; background-color: #fff; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-        .gallery-item { aspect-ratio: 1/1; background-color: #ddd; overflow: hidden; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-        .gallery-item img:hover { transform: scale(1.1); } 
-
-        /* --- LOCATION --- */
-        .location-section { padding: 40px 20px; text-align: center; }
-        .map-placeholder { width: 100%; height: 250px; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center; margin: 20px 0; border-radius: 4px; }
-        .action-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
-        .btn { padding: 10px 20px; border: 1px solid #ddd; background: #fff; border-radius: 20px; text-decoration: none; color: #555; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
-
-        /* --- ACCOUNT --- */
-        .account-section { padding: 40px 20px; text-align: center; background-color: #faf9f7; }
-        .account-btn { display: block; width: 100%; padding: 15px; margin-bottom: 10px; background: #fff; border: 1px solid #ddd; border-radius: 30px; color: #555; text-decoration: none; cursor: pointer; font-size: 1rem; }
-        .account-btn:hover { background-color: #f0f0f0; }
-
-        /* --- GUESTBOOK --- */
-        .guestbook-section { padding: 40px 20px; }
-        .input-group { margin-bottom: 10px; }
-        .input-group input, .input-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
-        .submit-btn { width: 100%; padding: 15px; background-color: #333; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
-        .submit-btn:hover { background-color: #555; }
-        .submit-btn:disabled { background-color: #999; cursor: not-allowed; }
-
-        .message-list { margin-top: 30px; text-align: left; }
-        .message-item { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; }
-        .msg-header { display: flex; justify-content: space-between; font-size: 0.8rem; color: #999; margin-bottom: 5px; }
-        .msg-content { font-size: 0.95rem; }
+        /* 1. Bìa: Be */
+        .hero { 
+            text-align: center; 
+            padding: 50px 20px; 
+            background-color: var(--color-beige); 
+            margin-bottom: 0; 
+        }
         
-        .guestbook-btn-container { text-align: center; margin-top: 20px; display: none; }
-        .guestbook-btn { background: transparent; border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; color: #666; cursor: pointer; font-size: 0.85rem; margin: 0 3px; transition: all 0.3s; }
-        .guestbook-btn:hover { background: #eee; border-color: #999; }
-        .guestbook-btn.primary { border-color: #8c9ea3; color: #5f7a80; font-weight: bold; }
+        /* 2. Lời mời: Trắng */
+        .invitation-section { 
+            padding: 60px 20px; 
+            text-align: center; 
+            background-color: var(--color-white); 
+            margin-bottom: 0; 
+        }
+        
+        /* 3. Liên hệ: Be */
+        .contact-section { 
+            padding: 60px 20px; 
+            background-color: var(--color-silver); 
+            margin-bottom: 0; 
+        }
 
-        footer { text-align: center; padding: 20px; background-color: #eee; color: #888; font-size: 0.8rem; margin-bottom: 40px;}
+        /* 4. Gallery: Trắng */
+        .gallery-section { 
+            padding: 50px 20px; 
+            background-color: var(--color-white); 
+            margin-bottom: 0; 
+        }
 
-        /* --- TOAST & MODAL --- */
-        #custom-toast { visibility: hidden; min-width: 250px; background-color: rgba(50, 50, 50, 0.95); color: #fff; text-align: center; border-radius: 50px; padding: 16px 24px; position: fixed; z-index: 2001; left: 50%; bottom: 80px; transform: translateX(-50%); box-shadow: 0 5px 15px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.5s, bottom 0.5s; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        #custom-toast.show { visibility: visible; opacity: 1; bottom: 100px; }
-        #custom-toast i { color: #ff6b6b; font-size: 1.2rem; }
+        /* 5. Location: Be */
+        .location-section { 
+            padding: 50px 20px; 
+            background-color: var(--color-white); 
+            text-align: center; 
+            margin-bottom: 0; 
+        }
 
-        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
-        .modal.show-modal { display: flex; opacity: 1; } 
-        .modal-content { background-color: #fff; padding: 30px 20px; border-radius: 15px; width: 90%; max-width: 400px; text-align: center; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 28px; color: #aaa; cursor: pointer; z-index: 10; }
-        .info-box { margin: 20px 0; padding: 15px; background: #f9f9f9; border-radius: 10px; border: 1px dashed #ccc; }
-        .info-label { font-weight: bold; color: #666; font-size: 0.9rem; }
-        .info-value { font-size: 1.2rem; font-weight: bold; color: #333; margin: 5px 0; letter-spacing: 0.5px; }
-        .info-sub { font-size: 0.9rem; color: #888; margin-top: 5px;}
-        .copy-btn { background-color: #8c9ea3; color: white; border: none; padding: 10px 25px; border-radius: 25px; font-size: 0.9rem; cursor: pointer; margin-top: 10px; display: inline-flex; align-items: center; gap: 5px; }
-        .flower-icon { font-size: 3rem; color: #ff9a9e; margin-bottom: 10px; }
+        /* 6. Account (Gửi tấm lòng): TRẮNG (ĐÃ TÁCH RA) */
+        .account-section { 
+            padding: 50px 20px; 
+            background-color: var(--color-silver); 
+            text-align: center; 
+            margin-bottom: 0; 
+        }
 
-        #gallery-full-modal .modal-content { max-width: 100%; height: 100%; border-radius: 0; background-color: #000; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
-        #gallery-full-modal .close-modal { color: #fff; top: 20px; right: 20px; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border-radius: 50%; line-height: 40px; padding: 0; }
-        .full-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; padding: 2px; overflow-y: auto; height: 100%; }
-        .full-gallery-grid img { width: 100%; height: auto; display: block; }
-        .gallery-title { color: #fff; padding: 20px; font-family: var(--serif-font); letter-spacing: 2px; }
+        /* 7. Guestbook: Be */
+        .guestbook-section { 
+            padding: 50px 20px; 
+            background-color: var(--color-silver); 
+            margin-bottom: 0; 
+        }
+        
+        /* Footer: Be (nối liền Guestbook) */
+        footer { 
+            text-align: center; 
+            padding: 30px 20px; 
+            background-color: var(--color-beige); 
+            color: #888; 
+            font-size: 0.8rem; 
+            margin-bottom: 0; 
+        }
+
+
+        /* --- CÁC THÀNH PHẦN CHI TIẾT --- */
+        
+        /* Hero Elements */
+        .names-header { 
+            font-size: 1.2rem; 
+            margin-bottom: 30px; 
+            letter-spacing: 2px; 
+            color: #333; 
+        }
+
+        .photo-arch { 
+            width: 100%; 
+            height: 500px; 
+            background-image: url('AnhCuoi1.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            border-top-left-radius: 200px; 
+            border-top-right-radius: 200px; 
+            margin-bottom: 20px; 
+            position: relative; 
+        }
+
+        .wedding-title { 
+            font-family: 'Great Vibes'; 
+            font-size: 4rem; 
+            color: #bfa67a; 
+            margin-top: -40px; 
+            position: relative; 
+            z-index: 10; 
+            font-style: italic; 
+        }
+
+        .date-info { 
+            margin-top: 20px; 
+            color: #666; 
+        }
+        
+        /* Titles & Text */
+        .section-title { 
+            font-family: var(--serif-font); 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            color: #bfa67a; 
+            margin-bottom: 30px; 
+            text-align: center; 
+        }
+
+        .poem { 
+            font-size: 0.95rem; 
+            color: #444; 
+            margin-bottom: 20px; 
+        }
+
+        /* Contact Grid */
+        .contact-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+            margin-top: 10px; 
+        }
+
+        .contact-role { 
+            font-size: 1.1rem; 
+            color: #333; 
+            margin-bottom: 15px; 
+            font-weight: bold; 
+            text-align: center;
+        }
+
+        .contact-sub-role { 
+            font-size: 0.9rem; 
+            color: #888; 
+            margin-bottom: 5px; 
+            margin-top: 20px; 
+        }
+
+        .contact-name { 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            color: #444; 
+            margin-bottom: 10px; 
+        }
+
+        .contact-actions { 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+        }
+
+        .action-icon { 
+            color: #777; 
+            font-size: 1.4rem; 
+            text-decoration: none; 
+            transition: color 0.3s; 
+        }
+
+        .action-icon:hover { 
+            color: #bfa67a; 
+        }
+
+        .divider-h { 
+            grid-column: span 2; 
+            height: 1px; 
+            background-color: #dcdcdc; 
+            margin: 20px 0; 
+        }
+
+        /* Gallery Grid */
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 5px; 
+        }
+
+        .gallery-item { 
+            aspect-ratio: 1/1; 
+            background-color: rgba(0,0,0,0.05); 
+            overflow: hidden; 
+        }
+
+        .gallery-item img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s; 
+        }
+
+        .gallery-item img:hover { 
+            transform: scale(1.1); 
+        } 
+
+        /* Location Elements */
+        .map-placeholder { 
+            width: 100%; 
+            height: 250px; 
+            background-color: rgba(0,0,0,0.05);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 20px 0; 
+            border-radius: 4px; 
+        }
+
+        .action-buttons { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: center; 
+            margin-top: 15px; 
+        }
+
+        .btn { 
+            padding: 10px 20px; 
+            border: 1px solid #d0d0d0; 
+            background: #fff; 
+            border-radius: 20px; 
+            text-decoration: none; 
+            color: #555; 
+            font-size: 0.9rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            transition: all 0.3s; 
+        }
+
+        .btn:hover { 
+            border-color: #bfa67a; 
+            color: #bfa67a; 
+        }
+
+
+        /* Account Buttons (Trên nền trắng nên nút cần border rõ) */
+        .account-btn { 
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 30px; 
+            color: #555; 
+            text-decoration: none; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            transition: all 0.3s; 
+        }
+
+        .account-btn:hover { 
+            border-color: #bfa67a; 
+            color: #bfa67a; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+            background-color: #fcfcfc; 
+        }
+
+        /* Guestbook Form */
+        .input-group { 
+            margin-bottom: 10px; 
+        }
+
+        .input-group input, .input-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #d0d0d0; 
+            border-radius: 8px; 
+            font-family: inherit; 
+            background-color: #fff; 
+        }
+
+        .submit-btn { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: #4a4a4a; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            cursor: pointer; 
+            transition: background 0.3s; 
+        }
+
+        .submit-btn:hover { 
+            background-color: #333; 
+        }
+
+        .submit-btn:disabled { 
+            background-color: #999; 
+            cursor: not-allowed; 
+        }
+        
+        .message-list { 
+            margin-top: 30px; 
+            text-align: left; 
+        }
+
+        .message-item { 
+            background: #fff; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 10px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+            position: relative; 
+        }
+
+        .msg-header { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 0.8rem; 
+            color: #999; 
+            margin-bottom: 5px; 
+        }
+
+        .msg-content { 
+            font-size: 0.95rem; 
+        }
+        
+        .guestbook-btn-container { 
+            text-align: center; 
+            margin-top: 20px; 
+            display: none; 
+        }
+
+        .guestbook-btn { 
+            background: transparent; 
+            border: 1px solid #ccc; 
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            color: #666; 
+            cursor: pointer; 
+            font-size: 0.85rem; 
+            margin: 0 3px; 
+            transition: all 0.3s; 
+        }
+
+        .guestbook-btn:hover { 
+            background: #fff; 
+            border-color: #999; 
+        }
+
+        .guestbook-btn.primary { 
+            border-color: #8c9ea3; 
+            color: #5f7a80; 
+            font-weight: bold; 
+        }
+
+        /* Bottom Nav & Music */
+        .bottom-nav { 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            max-width: 480px; 
+            background-color: #4a4a4a; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding: 15px 0; 
+            z-index: 999; 
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1); 
+        }
+
+        .nav-item { 
+            color: #fff; 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 0.9rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-family: inherit; 
+        }
+
+        .nav-item i { 
+            font-size: 1.1rem; 
+        }
+
+        .nav-divider { 
+            width: 1px; 
+            height: 18px; 
+            background-color: #777; 
+        }
+
+        .music-btn { 
+            position: fixed; 
+            bottom: 80px; 
+            right: 20px; 
+            width: 50px; 
+            height: 50px; 
+            background: rgba(255, 255, 255, 0.95); 
+            border: 1px solid #ddd; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+            z-index: 1000; cursor: pointer; 
+            animation: spin 4s linear infinite; 
+            animation-play-state: paused; 
+        }
+
+        .music-btn.playing { 
+            animation-play-state: running; 
+            border-color: #bfa67a; 
+        }
+
+        .music-icon { 
+            font-size: 24px; 
+            color: #555; 
+        }
+
+        @keyframes spin { 100% { 
+            transform: rotate(360deg); 
+        } }
+
+        /* Modals */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.8); 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0; 
+            transition: opacity 0.3s ease; 
+        }
+
+        .modal.show-modal { 
+            display: flex; 
+            opacity: 1; 
+        } 
+
+        .modal-content { 
+            background-color: #fff; 
+            padding: 30px 20px; 
+            border-radius: 15px; 
+            width: 90%; 
+            max-width: 400px; 
+            text-align: center; 
+            position: relative; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+        }
+
+        .close-modal { 
+            position: absolute; 
+            top: 10px; 
+            right: 15px; 
+            font-size: 28px; 
+            color: #aaa; 
+            cursor: pointer; 
+            z-index: 10; 
+        }
+
+        .info-box { 
+            margin: 20px 0; 
+            padding: 15px; 
+            background: #f9f9f9; 
+            border-radius: 10px; 
+            border: 1px dashed #ccc; 
+        }
+
+        .info-label { 
+            font-weight: bold; 
+            color: #666; 
+            font-size: 0.9rem; 
+        }
+
+        .info-value { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            color: #333; 
+            margin: 5px 0; 
+            letter-spacing: 0.5px; 
+        }
+
+        .info-sub { 
+            font-size: 0.9rem; 
+            color: #888; 
+            margin-top: 5px;
+        }
+
+        .qr-image { 
+            width: 150px; 
+            height: 150px; 
+            object-fit: contain; 
+            margin: 15px auto; 
+            display: block; 
+            border: 1px solid #eee; 
+            padding: 5px; 
+            background: #fff; 
+        }
+
+        .copy-btn { 
+            background-color: #8c9ea3; 
+            color: white; 
+            border: none; 
+            padding: 10px 25px; 
+            border-radius: 25px; 
+            font-size: 0.9rem; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px; 
+        }
+
+        .flower-icon { 
+            font-size: 3rem; 
+            color: #ff9a9e; 
+            margin-bottom: 10px; 
+        }
+
+
+        /* Full Gallery */
+        #gallery-full-modal .modal-content {
+            max-width: 100%; 
+            height: 100%; 
+            border-radius: 0; 
+            background-color: #000; 
+            padding: 0; display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+        }
+
+        #gallery-full-modal .close-modal { 
+            color: #fff; 
+            top: 20px; 
+            right: 20px; 
+            background: rgba(0,0,0,0.5); 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            line-height: 40px; 
+            padding: 0; 
+        }
+
+        .full-gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 2px; 
+            padding: 2px; 
+            overflow-y: auto; 
+            height: 100%; 
+        }
+
+        .full-gallery-grid img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+        }
+
+        .gallery-title { 
+            color: #fff; 
+            padding: 20px; 
+            font-family: var(--serif-font); 
+            letter-spacing: 2px; 
+        }
+
+        /* Toast */
+        #custom-toast { 
+            visibility: hidden; 
+            min-width: 250px; 
+            background-color: rgba(50, 50, 50, 0.95); 
+            color: #fff; 
+            text-align: center; 
+            border-radius: 50px; 
+            padding: 16px 24px; 
+            position: fixed; 
+            z-index: 2001; 
+            left: 50%; 
+            bottom: 80px; 
+            transform: translateX(-50%); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+            opacity: 0; 
+            transition: opacity 0.5s, bottom 0.5s; 
+            font-size: 0.95rem; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+        }
+
+        #custom-toast.show { 
+            visibility: visible; 
+            opacity: 1; 
+            bottom: 100px; 
+        }
+
+        #custom-toast i { 
+            color: #ff6b6b; 
+            font-size: 1.2rem; 
+        }
+
+        /* Animation */
+        .fade-in-section { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity 1s ease-out, transform 1s ease-out; 
+            will-change: opacity, visibility; 
+        }
+
+        .fade-in-section.is-visible { 
+            opacity: 1; 
+            transform: none; 
+        }
+
     </style>
 </head>
 <body>
 
 <audio id="wedding-music" loop>
-    <source src="Attack on Titan Akuma No Ko _ Wedding Version.mp3" type="audio/mpeg">
+    <source src="Em Đồng Ý (I Do).mp3" type="audio/mpeg">
 </audio>
 
 <div class="mobile-container">
     
     <section class="hero fade-in-section">
-        <div class="names-header">Kim Seonggil <span style="color:#bfa67a">♦</span> Hồng Anh</div>
+        <div class="names-header">KIM SEONGGIL  <span style="color:#bfa67a">♦</span>   HỒNG ANH</div>
         <div class="photo-arch"></div>
         <div class="wedding-title">Wedding Day</div>
         <div class="date-info">
-            <p style="font-size: 1.1rem;">2026. 01. 18 SUN AM 10:30</p>
+            <p style="font-size: 1.1rem;">18.01.2026 SUN AM 10:30</p>
+            <p style="font-size: 1.1rem;">(Tức ngày 30.11.2025 Âm lịch)</p>
             <p>...</p>
         </div>
     </section>
@@ -169,29 +684,50 @@
             Với tình yêu hướng về nhau<br>
             Mời bạn đến chung vui trong ngày chúng tôi nên duyên vợ chồng.
         </div>
-        
-        <div class="contact-container">
-            <div style="margin-bottom: 25px;">
-                <div class="contact-header">Nhà Trai</div>
-                <div class="parent-row">
-                    <span>Cha: <strong>...</strong></span>
-                    <div><a href="tel:0912345678" class="icon-btn"><i class="fas fa-phone-alt"></i></a></div>
+    </section>
+
+    <section class="contact-section fade-in-section">
+        <div class="section-title">CONTACT</div>
+        <div class="contact-grid">
+            <div>
+                <div class="contact-role">Nhà Trai</div>
+                <div class="contact-actions">
+                    <a href="tel:0912345678" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0912345678" class="action-icon"><i class="far fa-envelope"></i></a>
                 </div>
-                <div class="parent-row" style="border:none;">
-                    <span>Mẹ: <strong>...</strong></span>
-                    <div><a href="tel:0912345678" class="icon-btn"><i class="fas fa-phone-alt"></i></a></div>
+                <div class="divider-h"></div>
+                <div class="contact-sub-role">Cha</div>
+                <div class="contact-name">Tên</div>
+                <div class="contact-actions">
+                    <a href="tel:0912345678" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0912345678" class="action-icon"><i class="far fa-envelope"></i></a>
+                </div>
+                <div class="contact-sub-role">Mẹ</div>
+                <div class="contact-name">...</div>
+                <div class="contact-actions">
+                    <a href="tel:0912345678" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0912345678" class="action-icon"><i class="far fa-envelope"></i></a>
                 </div>
             </div>
             
             <div>
-                <div class="contact-header">Nhà Gái</div>
-                <div class="parent-row">
-                    <span>Cha: <strong>Nguyễn Văn Hãn</strong></span>
-                    <div><a href="tel:0912345678" class="icon-btn"><i class="fas fa-phone-alt"></i></a></div>
+                <div class="contact-role">Nhà Gái</div>
+                <div class="contact-actions">
+                    <a href="tel:0987654321" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0987654321" class="action-icon"><i class="far fa-envelope"></i></a>
                 </div>
-                <div class="parent-row" style="border:none;">
-                    <span>Mẹ: <strong>...</strong></span>
-                    <div><a href="tel:0912345678" class="icon-btn"><i class="fas fa-phone-alt"></i></a></div>
+                <div class="divider-h"></div>
+                <div class="contact-sub-role">Cha</div>
+                <div class="contact-name">...</div>
+                <div class="contact-actions">
+                    <a href="tel:0987654321" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0987654321" class="action-icon"><i class="far fa-envelope"></i></a>
+                </div>
+                <div class="contact-sub-role">Mẹ</div>
+                <div class="contact-name">...</div>
+                <div class="contact-actions">
+                    <a href="tel:0987654321" class="action-icon"><i class="fas fa-phone-alt"></i></a>
+                    <a href="sms:0987654321" class="action-icon"><i class="far fa-envelope"></i></a>
                 </div>
             </div>
         </div>
@@ -205,7 +741,7 @@
             <div class="gallery-item"><img src="AnhCuoi3.jpg"></div>
             <div class="gallery-item"><img src="AnhCuoi4.jpg"></div>
             <div class="gallery-item"><img src="AnhCuoi5.jpg"></div>
-            <div class="gallery-item"><img src="AnhCuoi8.jpg"></div>
+            <div class="gallery-item"><img src="AnhCuoi6.jpg"></div>
         </div>
         <div style="text-align:center; margin-top: 20px;">
             <button class="btn" style="display:inline-block; border-radius:30px;" onclick="openGalleryModal()">Xem tất cả ảnh</button>
@@ -215,24 +751,25 @@
     <section class="location-section fade-in-section">
         <div class="section-title">LOCATION</div>
         <div style="margin-bottom: 10px;">
-            <strong style="font-size: 1.1rem;">...</strong><br>
+            <strong style="font-size: 1.1rem;">Tên nhà</strong><br>
             ...<br>
-            <span style="color:#666; font-size: 0.9rem;">...</span><br>
-            <span style="color:#666;">031-501-5900</span>
+            <span style="color:#666; font-size: 0.9rem;">Địa Chỉ</span><br>
+            <span style="color:#666;">SDT</span>
         </div>
         <div class="action-buttons">
             <a href="#" class="btn"><i class="fas fa-map-marker-alt"></i> Bản đồ</a>
             <a href="tel:0315015900" class="btn"><i class="fas fa-phone"></i> Gọi điện</a>
         </div>
         <div class="map-placeholder">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3734.6464675759107!2d106.53882327605776!3d20.602490280942305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314a0b2c09469343%3A0xd8254d15df257e44!2zTmjDoCB2xINuIGhvw6EgdGjDtG4gVGjhu40gVsOibg!5e0!3m2!1svi!2s!4v1765038509457!5m2!1svi!2s" 
-                width="500" 
-                height="250" 
+            <iframe  
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3734.6464675759107!2d106.53882327605776!3d20.602490280942305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314a0b2c09469343%3A0xd8254d15df257e44!2zTmjDoCB2xINuIGhvw6EgdGjDtG4gVGjhu40gVsOibg!5e0!3m2!1svi!2s!4v1765043723907!5m2!1svi!2s" 
+                width="100%" 
+                height="100%" 
                 style="border:0;" 
                 allowfullscreen="" 
                 loading="lazy" 
                 referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+            </iframe>        
         </div>
     </section>
 
@@ -274,17 +811,11 @@
     </footer>
 
     <div class="bottom-nav">
-        <button class="nav-item" onclick="addToCalendar()">
-            <i class="far fa-calendar-alt"></i> Lưu lịch
-        </button>
+        <button class="nav-item" onclick="addToCalendar()"><i class="far fa-calendar-alt"></i> Lưu lịch</button>
         <div class="nav-divider"></div>
-        <button class="nav-item" onclick="copyLink()">
-            <i class="fas fa-link"></i> Copy Link
-        </button>
+        <button class="nav-item" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
         <div class="nav-divider"></div>
-        <button class="nav-item" onclick="sharePage()">
-            <i class="fas fa-share-alt"></i> Chia sẻ
-        </button>
+        <button class="nav-item" onclick="sharePage()"><i class="fas fa-share-alt"></i> Chia sẻ</button>
     </div>
 
     <button class="music-btn" id="music-toggle" onclick="toggleMusic()">
@@ -293,19 +824,19 @@
 
 </div>
 
-<div id="custom-toast">
-    <i class="fas fa-heart"></i>
-    <span id="toast-text">Thông báo</span>
-</div>
+<div id="custom-toast"><i class="fas fa-heart"></i><span id="toast-text">Thông báo</span></div>
 
 <div id="bank-modal" class="modal">
     <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('bank-modal')">&times;</span>
+        <span class="close-modal" onclick="closeModal('bank-modal')">×</span>
         <h3 id="modal-title" style="color:#bfa67a; margin-bottom:10px;">Gửi quà cho Chú Rể</h3>
+        
+        <img id="modal-qr" src="AnhChuyenKhoan.jpg" class="qr-image" alt="QR Code">
+        
         <div class="info-box">
             <p class="info-label" id="modal-bank-name">Ngân hàng...</p>
-            <p class="info-value" id="modal-bank-num">0000 0000 0000</p>
-            <p class="info-label" id="modal-bank-owner" style="margin-top:5px; font-weight:normal;">NGUYEN VAN A</p>
+            <p class="info-value" id="modal-bank-num">...</p>
+            <p class="info-label" id="modal-bank-owner" style="margin-top:5px; font-weight:normal;">Nguyễn Hồng Anh</p>
         </div>
         <button class="copy-btn" onclick="copyBankNum()"><i class="far fa-copy"></i> Sao chép số tài khoản</button>
     </div>
@@ -313,14 +844,14 @@
 
 <div id="flower-modal" class="modal">
     <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('flower-modal')">&times;</span>
+        <span class="close-modal" onclick="closeModal('flower-modal')">×</span>
         <i class="fas fa-seedling flower-icon"></i>
         <h3 style="color:#ff9a9e; margin-bottom:5px;">Địa chỉ nhận hoa</h3>
         <p style="font-size:0.9rem; color:#666;">Vui lòng gửi hoa đến địa chỉ sau:</p>
         <div class="info-box">
-            <p class="info-label">AW Convention Ansan</p>
-            <p class="info-value" id="flower-address" style="font-size:1rem; line-height:1.4;">171 Gwangdeok 1-ro, Danwon-gu, Ansan-si, Gyeonggi-do</p>
-            <p class="info-sub">SĐT người nhận: 031-501-5900</p>
+            <p class="info-label">...</p>
+            <p class="info-value" id="flower-address" style="font-size:1rem; line-height:1.4;">...</p>
+            <p class="info-sub">SĐT người nhận: ...</p>
         </div>
         <button class="copy-btn" onclick="copyFlowerAddress()"><i class="far fa-copy"></i> Sao chép địa chỉ</button>
     </div>
@@ -328,7 +859,7 @@
 
 <div id="gallery-full-modal" class="modal">
     <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('gallery-full-modal')">&times;</span>
+        <span class="close-modal" onclick="closeModal('gallery-full-modal')">×</span>
         <div class="gallery-title">Wedding Gallery</div>
         <div class="full-gallery-grid">
             <img src="AnhCuoi1.jpg">
@@ -432,14 +963,26 @@
     btnViewAll.addEventListener('click', () => { currentLimit = allWishes.length; renderGuestbook(); });
     btnCollapse.addEventListener('click', () => { currentLimit = 5; renderGuestbook(); document.querySelector('.guestbook-section').scrollIntoView({behavior: 'smooth'}); });
 
-    function escapeHtml(text) { if (!text) return ""; return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeHtml(text) { if (!text) return ""; return text.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">"); }
 </script>
 
 <script>
     // --- JS UI ---
     const bankData = {
-        groom: { title: "Gửi quà cho Chú Rể", bankName: "Ngân hàng MB Bank", accountNum: "9999 1234 5678", owner: "NGUYEN VAN A" },
-        bride: { title: "Gửi quà cho Cô Dâu", bankName: "Ngân hàng Vietcombank", accountNum: "8888 1234 5678", owner: "NGUYEN THI B" }
+        groom: { 
+            title: "Gửi quà cho Chú Rể", 
+            bankName: "Ngân hàng ...", 
+            accountNum: "...", 
+            owner: "NGUYEN HONG ANH",
+            qrImg: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=ExampleGroom" 
+        },
+        bride: { 
+            title: "Gửi quà cho Cô Dâu", 
+            bankName: "Ngân hàng ...", 
+            accountNum: "...", 
+            owner: "NGUYEN HONG ANH",
+            qrImg: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=ExampleBride" 
+        }
     };
     const bankModal = document.getElementById("bank-modal");
     const flowerModal = document.getElementById("flower-modal");
@@ -448,12 +991,16 @@
     const modalBankName = document.getElementById("modal-bank-name");
     const modalBankNum = document.getElementById("modal-bank-num");
     const modalBankOwner = document.getElementById("modal-bank-owner");
+    const modalQr = document.getElementById("modal-qr");
 
     window.openBankModal = function(type) {
         const data = bankData[type];
         if (data) {
-            modalTitle.innerText = data.title; modalBankName.innerText = data.bankName;
-            modalBankNum.innerText = data.accountNum; modalBankOwner.innerText = data.owner;
+            modalTitle.innerText = data.title; 
+            modalBankName.innerText = data.bankName;
+            modalBankNum.innerText = data.accountNum; 
+            modalBankOwner.innerText = data.owner;
+            modalQr.src = data.qrImg;
             bankModal.classList.add("show-modal"); bankModal.style.display = "flex"; 
         }
     }
@@ -496,10 +1043,10 @@
         } else { copyLink(); }
     }
     window.addToCalendar = function() {
-        const title = "Đám cưới Eun Yong & Da Hye";
-        const dates = "20251123T133000/20251123T160000"; 
+        const title = "Đám cưới Kim Seonggil & Hồng Anh";
+        const dates = "20260118T103000/20260118T130000"; 
         const details = "Rất mong sự hiện diện của bạn!";
-        const location = "AW Convention Ansan";
+        const location = "...";
         const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dates}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
         window.open(googleCalUrl, '_blank');
     }
